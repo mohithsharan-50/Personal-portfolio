@@ -9,6 +9,7 @@ import Education from "./components/Education";
 import AIAssistant from "./components/AIAssistant";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import ScrollReveal from "./components/ScrollReveal";
 
 export default function App() {
   return (
@@ -17,30 +18,46 @@ export default function App() {
       <Navbar />
 
       {/* Main content body flow */}
-      <main className="flex-grow">
-        {/* Intro section (Bento grid stats representation & CTAs) */}
-        <Hero />
+      <main className="flex-grow overflow-hidden">
+        {/* Intro section */}
+        <ScrollReveal delay={0.15} direction="up">
+          <Hero />
+        </ScrollReveal>
 
         {/* Detailed bios and target milestones */}
-        <About />
+        <ScrollReveal delay={0.1} direction="up">
+          <About />
+        </ScrollReveal>
 
         {/* Dynamic skills categories card matrices */}
-        <Skills />
+        <ScrollReveal delay={0.1} direction="up">
+          <Skills />
+        </ScrollReveal>
 
         {/* Expandable specs academic/personal projects tab list */}
-        <Projects />
+        <ScrollReveal delay={0.1} direction="up">
+          <Projects />
+        </ScrollReveal>
 
         {/* New Testimonials Section with filter options */}
-        <Testimonials />
+        <ScrollReveal delay={0.1} direction="up">
+          <Testimonials />
+        </ScrollReveal>
 
         {/* Academics timeline and Google Hackathon highlights */}
-        <Education />
+        <ScrollReveal delay={0.1} direction="up">
+          <Education />
+        </ScrollReveal>
 
         {/* Gemini API driven custom resume interactive chat panel */}
-        <AIAssistant />
+        <ScrollReveal delay={0.1} direction="up">
+          <AIAssistant />
+        </ScrollReveal>
 
         {/* Message board Form submission registering on Express backend */}
-        <Contact />
+        <ScrollReveal delay={0.1} direction="up">
+          <Contact />
+        </ScrollReveal>
       </main>
 
       {/* Structured links & licenses footer */}
@@ -48,3 +65,4 @@ export default function App() {
     </div>
   );
 }
+

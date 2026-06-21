@@ -28,7 +28,7 @@ export const PROJECTS: Project[] = [
       "Formulated context-aware automated reply prompts and custom NLP structures to refine the relevance of answers.",
       "Showcased complete end-to-end software engineering cycles including frontend UX layout and backend API wiring."
     ],
-    demoUrl: "#ai-assistant-terminal", // Wire it directly to the conversational agent on the website!
+    demoUrl: "https://schedulegpt.netlify.app/",
     imageName: "gradient-purple"
   },
   {
@@ -56,7 +56,7 @@ export const PROJECTS: Project[] = [
       "Created a robust certificate hash registration chain simulator that protects records from illegal database alterations.",
       "Constructed a high-fidelity local validation scanner enabling institutions to query and authenticate issued degrees instantly."
     ],
-    githubUrl: "https://github.com/mohithsharan-50",
+    githubUrl: "https://github.com/mohithsharan-50/chain-of-trust",
     imageName: "gradient-green"
   },
   {

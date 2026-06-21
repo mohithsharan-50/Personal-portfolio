@@ -1,6 +1,8 @@
 import React from "react";
-import { ArrowRight, Sparkles, Award, GraduationCap, CodeXml, FolderCheck } from "lucide-react";
+import { ArrowRight, Sparkles, Award, GraduationCap, CodeXml, FolderCheck, FileDown } from "lucide-react";
 import { PORTFOLIO_OWNER } from "../data";
+import { generateResumePDF } from "../utils/pdfGenerator";
+import ParticleBackground from "./ParticleBackground";
 
 export default function Hero() {
   return (
@@ -8,6 +10,9 @@ export default function Hero() {
       id="hero"
       className="relative min-h-screen pt-32 pb-20 flex items-center justify-center overflow-hidden bg-radial from-[#0e162d] via-[#090b11] to-[#07090e]"
     >
+      {/* Subtle interactive particle canvas background */}
+      <ParticleBackground />
+
       {/* Visual background atmospheric glowing blobs */}
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none animate-pulse"></div>
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl pointer-events-none animate-pulse" style={{ animationDelay: "2s" }}></div>
@@ -38,19 +43,29 @@ export default function Hero() {
             </p>
 
             {/* CTA action buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 pt-4">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-4 pt-4">
+              <button
+                onClick={generateResumePDF}
+                className="inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 border border-blue-550 rounded-xl shadow-lg shadow-blue-500/20 hover:shadow-blue-500/40 active:translate-y-0.5 transition-all duration-150 cursor-pointer group"
+                id="hero-download-resume-btn"
+              >
+                <FileDown size={16} className="mr-2 group-hover:translate-y-[1px] transition-transform text-blue-100" />
+                Download Resume
+              </button>
               <a
                 href="#projects"
-                className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 rounded-lg shadow-lg hover:shadow-blue-500/20 active:translate-y-0.5 transition-all duration-150 group"
+                className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-white bg-gradient-to-r from-blue-700/80 to-purple-700/80 hover:from-blue-600 hover:to-purple-650 rounded-xl border border-blue-900/40 shadow-md active:translate-y-0.5 transition-all duration-150 group"
+                id="hero-explore-projects-btn"
               >
                 Explore Projects
                 <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
               </a>
               <a
                 href="#ai-assistant"
-                className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-gray-300 bg-gray-900 hover:bg-gray-800 border border-gray-800 hover:border-gray-700 rounded-lg active:translate-y-0.5 transition-all duration-150"
+                className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-gray-300 bg-gray-950/80 hover:bg-gray-900 border border-gray-850 hover:border-gray-750 rounded-xl active:translate-y-0.5 transition-all duration-150"
+                id="hero-ai-agent-btn"
               >
-                Interview My AI Agent
+                Interview AI Agent
               </a>
             </div>
           </div>

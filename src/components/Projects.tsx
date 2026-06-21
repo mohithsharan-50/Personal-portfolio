@@ -172,6 +172,8 @@ export default function Projects() {
                       {project.demoUrl && (
                         <a
                           href={project.demoUrl}
+                          target={project.demoUrl.startsWith("http") ? "_blank" : undefined}
+                          rel={project.demoUrl.startsWith("http") ? "noopener noreferrer" : undefined}
                           title="Live Demo or Preview Assistant"
                           className="inline-flex items-center text-xs font-semibold text-blue-400 bg-blue-950/40 px-2.5 py-1.5 rounded-lg border border-blue-900/60 hover:bg-blue-900/40 transition"
                         >
